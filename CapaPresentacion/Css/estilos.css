@@ -1,0 +1,796 @@
+﻿/* ================================================
+   HOJA DE ESTILOS - PARQUE DE ATRACCIONES
+   Salitre Mágico - Versión Ultra Dinámica
+   (Modificada para usar solo Poppins, Open Sans y M PLUS Rounded 1c)
+   ================================================ */
+
+/* Importar solo las tres fuentes solicitadas */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;600;700&family=M+PLUS+Rounded+1c:wght@300;400;500;700;800&display=swap');
+
+/* ============================================
+   RESET Y CONFIGURACIÓN BASE
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de colores de Salitre Mágico */
+    --color-purple: #7C3AED;
+    --color-purple-dark: #6D28D9;
+    --color-purple-light: #A78BFA;
+    --color-green-neon: #10B981;
+    --color-green-light: #6EE7B7;
+    --color-green-dark: #059669;
+    --color-cyan: #06B6D4;
+    --color-pink: #EC4899;
+    --color-orange: #F97316;
+    --color-yellow: #FBBF24;
+    /* Colores neutros */
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-gray-light: #F3F4F6;
+    --color-gray: #6B7280;
+    --color-gray-dark: #374151;
+    /* Sombras */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.2);
+    --shadow-purple: 0 8px 24px rgba(124, 58, 237, 0.4);
+    --shadow-green-neon: 0 0 20px rgba(16, 185, 129, 0.6), 0 0 40px rgba(16, 185, 129, 0.3);
+    --shadow-green-intense: 0 0 30px rgba(16, 185, 129, 0.8), 0 0 60px rgba(16, 185, 129, 0.4);
+}
+
+/* Animaciones keyframes */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse-green {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(16, 185, 129, 0.8), 0 0 50px rgba(16, 185, 129, 0.4);
+    }
+}
+
+@keyframes glow-border {
+    0%, 100% {
+        border-color: var(--color-green-neon);
+    }
+
+    50% {
+        border-color: var(--color-green-light);
+    }
+}
+
+@keyframes slide-in-left {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce-in {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes rotate-360 {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body {
+    /* Priorizar Open Sans para legibilidad; Poppins y M PLUS Rounded 1c disponibles como alternativas */
+    font-family: 'Open Sans', 'Poppins', 'M PLUS Rounded 1c', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-gray-dark);
+    background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+    overflow-x: hidden;
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============================================
+   MENÚ VERTICAL CON EFECTOS NEÓN
+   ============================================ */
+.vertical-menu {
+    width: 280px;
+    background: linear-gradient(180deg, #7C3AED 0%, #6D28D9 100%);
+    color: var(--color-white);
+    padding: 0;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    box-shadow: var(--shadow-lg), 4px 0 20px rgba(16, 185, 129, 0.3);
+    z-index: 1000;
+    overflow-y: auto;
+    border-right: 3px solid var(--color-green-neon);
+    animation: slide-in-left 0.6s ease-out;
+}
+
+    /* Efecto de brillo neón en el borde */
+    .vertical-menu::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: -3px;
+        width: 3px;
+        height: 100%;
+        background: var(--color-green-neon);
+        box-shadow: var(--shadow-green-neon);
+        animation: pulse-green 2s infinite;
+    }
+
+    /* Logo del menú con animación */
+    .vertical-menu .logo {
+        padding: 30px 25px;
+        background: rgba(0, 0, 0, 0.2);
+        text-align: center;
+        border-bottom: 3px solid var(--color-green-neon);
+        box-shadow: 0 3px 15px rgba(16, 185, 129, 0.4);
+        position: relative;
+        animation: bounce-in 0.8s ease-out;
+    }
+
+        .vertical-menu .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--color-green-neon);
+            animation: glow-border 1.5s infinite;
+        }
+
+        .vertical-menu .logo h2 {
+            /* Títulos del logo con Poppins para estilo y M PLUS Rounded para suavidad */
+            font-family: 'Poppins', 'M PLUS Rounded 1c', 'Open Sans', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--color-white);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4), 0 0 20px rgba(16, 185, 129, 0.6), 0 0 40px rgba(16, 185, 129, 0.3);
+            line-height: 1.2;
+            animation: float 3s ease-in-out infinite;
+        }
+
+    /* Lista de navegación con efectos */
+    .vertical-menu ul {
+        list-style: none;
+        padding: 20px 0;
+        margin: 0;
+    }
+
+        .vertical-menu ul li {
+            margin: 8px 0;
+            animation: slide-in-left 0.6s ease-out backwards;
+        }
+
+            .vertical-menu ul li:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            .vertical-menu ul li:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .vertical-menu ul li:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+            .vertical-menu ul li:nth-child(4) {
+                animation-delay: 0.4s;
+            }
+
+            .vertical-menu ul li:nth-child(5) {
+                animation-delay: 0.5s;
+            }
+
+            .vertical-menu ul li a {
+                display: block;
+                padding: 16px 30px;
+                color: var(--color-white);
+                text-decoration: none;
+                font-size: 16px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                border-left: 4px solid transparent;
+                position: relative;
+                overflow: hidden;
+                /* Usar Poppins para enlaces */
+                font-family: 'Poppins', 'M PLUS Rounded 1c', 'Open Sans', sans-serif;
+            }
+
+                .vertical-menu ul li a::before {
+                    content: '';
+                    position: absolute;
+                    left: -100%;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.3), transparent);
+                    transition: left 0.5s;
+                }
+
+                .vertical-menu ul li a:hover::before {
+                    left: 100%;
+                }
+
+                .vertical-menu ul li a::after {
+                    content: '⚡';
+                    position: absolute;
+                    right: 20px;
+                    opacity: 0;
+                    transform: translateX(-10px);
+                    transition: all 0.3s;
+                    font-size: 18px;
+                }
+
+                .vertical-menu ul li a:hover {
+                    background: rgba(16, 185, 129, 0.2);
+                    border-left-color: var(--color-green-neon);
+                    padding-left: 35px;
+                    transform: translateX(5px);
+                    box-shadow: inset 4px 0 10px rgba(16, 185, 129, 0.3);
+                    text-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+                }
+
+                    .vertical-menu ul li a:hover::after {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+
+                .vertical-menu ul li a:active {
+                    animation: shake 0.3s;
+                }
+
+                .vertical-menu ul li a.active {
+                    background: rgba(16, 185, 129, 0.3);
+                    border-left-color: var(--color-green-neon);
+                    font-weight: 900;
+                    box-shadow: inset 4px 0 15px rgba(16, 185, 129, 0.4), 0 0 20px rgba(16, 185, 129, 0.3);
+                }
+
+/* ============================================
+   CONTENIDO PRINCIPAL
+   ============================================ */
+.content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 40px;
+    background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+    min-height: 100vh;
+    animation: bounce-in 0.6s ease-out;
+}
+
+/* ============================================
+   TÍTULOS CON EFECTOS DINÁMICOS
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+    /* Usar M PLUS Rounded para títulos por su forma suave; Poppins como respaldo */
+    font-family: 'M PLUS Rounded 1c', 'Poppins', 'Open Sans', sans-serif;
+    font-weight: 600;
+    color: var(--color-purple);
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+h1 {
+    font-size: 56px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 0 var(--color-green-neon), 6px 6px 20px rgba(124, 58, 237, 0.4);
+    animation: float 3s ease-in-out infinite;
+}
+
+    h1::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--color-green-neon), var(--color-purple), var(--color-green-neon));
+        background-size: 200% 100%;
+        animation: gradient-shift 3s linear infinite;
+        border-radius: 10px;
+        box-shadow: var(--shadow-green-neon);
+    }
+
+h2 {
+    font-size: 40px;
+    letter-spacing: 1.5px;
+    color: var(--color-purple-dark);
+    text-shadow: 2px 2px 0 var(--color-green-light);
+}
+
+h3 {
+    font-size: 32px;
+    color: var(--color-purple);
+    text-shadow: 1px 1px 0 var(--color-green-neon);
+}
+
+h4 {
+    font-size: 24px;
+}
+
+p {
+    margin-bottom: 15px;
+    color: var(--color-gray);
+    font-size: 16px;
+    font-weight: 500;
+    /* Párrafos con Open Sans para máxima legibilidad */
+    font-family: 'Open Sans', 'Poppins', 'M PLUS Rounded 1c', sans-serif;
+}
+
+/* ============================================
+   BOTONES CON EFECTOS SUPER DINÁMICOS
+   ============================================ */
+.btn {
+    display: inline-block;
+    padding: 16px 40px;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: var(--shadow-md);
+    /* Botones con Poppins para un look condensado y moderno */
+    font-family: 'Poppins', 'Open Sans', 'M PLUS Rounded 1c', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-purple-dark) 100%);
+    color: var(--color-white);
+    border: 3px solid var(--color-green-neon);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: var(--shadow-purple), var(--shadow-green-neon);
+        animation: pulse-green 1.5s infinite;
+    }
+
+.btn-green {
+    background: linear-gradient(135deg, var(--color-green-neon) 0%, var(--color-green-dark) 100%);
+    color: var(--color-white);
+    box-shadow: var(--shadow-green-neon);
+}
+
+    .btn-green:hover {
+        transform: translateY(-5px) scale(1.05) rotate(2deg);
+        box-shadow: var(--shadow-green-intense);
+    }
+
+.btn-black {
+    background: var(--color-black);
+    color: var(--color-green-neon);
+    border: 3px solid var(--color-green-neon);
+    box-shadow: var(--shadow-green-neon);
+    text-shadow: 0 0 10px var(--color-green-neon);
+}
+
+    .btn-black:hover {
+        transform: translateY(-5px) scale(1.08);
+        background: #1F2937;
+        box-shadow: var(--shadow-green-intense);
+        animation: pulse-green 1s infinite;
+    }
+
+.btn:active {
+    animation: shake 0.3s;
+}
+
+/* ============================================
+   TARJETAS ULTRA DINÁMICAS
+   ============================================ */
+.card {
+    background: var(--color-white);
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow: hidden;
+    position: relative;
+    border: 3px solid transparent;
+    animation: bounce-in 0.6s ease-out;
+}
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, var(--color-green-neon), var(--color-purple), var(--color-green-neon));
+        background-size: 200% 200%;
+        border-radius: 24px;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.5s;
+        animation: gradient-shift 3s linear infinite;
+    }
+
+    .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: var(--shadow-lg), var(--shadow-green-neon);
+    }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+.card-purple {
+    background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-purple-dark) 100%);
+    color: var(--color-white);
+    border: 3px solid var(--color-green-neon);
+    box-shadow: var(--shadow-purple), var(--shadow-green-neon);
+}
+
+.card-green {
+    background: linear-gradient(135deg, var(--color-green-neon) 0%, var(--color-green-dark) 100%);
+    color: var(--color-white);
+    box-shadow: var(--shadow-green-intense);
+    animation: pulse-green 3s infinite;
+}
+
+.card-header {
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 4px solid var(--color-green-neon);
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.card-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--color-purple);
+    margin: 0;
+    text-transform: uppercase;
+    /* Usar M PLUS Rounded para títulos de tarjeta */
+    font-family: 'M PLUS Rounded 1c', 'Poppins', 'Open Sans', sans-serif;
+    text-shadow: 2px 2px 0 var(--color-green-light);
+}
+
+.card-purple .card-title,
+.card-green .card-title {
+    color: var(--color-white);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   FORMULARIOS CON EFECTOS NEÓN
+   ============================================ */
+.form-group {
+    margin-bottom: 25px;
+    animation: bounce-in 0.6s ease-out backwards;
+}
+
+    .form-group:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .form-group:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .form-group:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: var(--color-purple);
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    /* Labels con Poppins */
+    font-family: 'Poppins', 'M PLUS Rounded 1c', 'Open Sans', sans-serif;
+    text-shadow: 1px 1px 0 var(--color-green-light);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 16px 20px;
+    border: 3px solid #E5E7EB;
+    border-radius: 16px;
+    font-size: 16px;
+    /* Campos con Open Sans para legibilidad */
+    font-family: 'Open Sans', 'Poppins', 'M PLUS Rounded 1c', sans-serif;
+    font-weight: 600;
+    transition: all 0.4s ease;
+    background-color: var(--color-white);
+}
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: var(--color-green-neon);
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2), var(--shadow-green-neon);
+        transform: translateY(-2px);
+    }
+
+/* ============================================
+   TABLAS CON EFECTOS
+   ============================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 25px;
+    border: 3px solid var(--color-green-neon);
+    animation: bounce-in 0.8s ease-out;
+}
+
+thead {
+    background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-purple-dark) 100%);
+    color: var(--color-white);
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+    thead th {
+        padding: 20px;
+        text-align: left;
+        font-weight: 900;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        /* Encabezados de tabla con Poppins */
+        font-family: 'Poppins', 'M PLUS Rounded 1c', 'Open Sans', sans-serif;
+        border-bottom: 3px solid var(--color-green-neon);
+    }
+
+tbody tr {
+    border-bottom: 2px solid #E5E7EB;
+    transition: all 0.3s ease;
+}
+
+    tbody tr:hover {
+        background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), transparent);
+        transform: translateX(5px);
+    }
+
+tbody td {
+    padding: 18px 20px;
+    color: var(--color-gray);
+    font-weight: 600;
+    /* Celdas con Open Sans */
+    font-family: 'Open Sans', 'Poppins', 'M PLUS Rounded 1c', sans-serif;
+}
+
+/* ============================================
+   BADGES DINÁMICOS
+   ============================================ */
+.badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    /* Badges con Poppins */
+    font-family: 'Poppins', 'M PLUS Rounded 1c', 'Open Sans', sans-serif;
+    box-shadow: var(--shadow-sm);
+    animation: float 2s ease-in-out infinite;
+}
+
+.badge-purple {
+    background: linear-gradient(135deg, var(--color-purple), var(--color-purple-dark));
+    color: var(--color-white);
+    border: 2px solid var(--color-green-neon);
+    box-shadow: var(--shadow-green-neon);
+}
+
+.badge-green {
+    background: linear-gradient(135deg, var(--color-green-neon), var(--color-green-dark));
+    color: var(--color-white);
+    box-shadow: var(--shadow-green-intense);
+    animation: pulse-green 2s infinite;
+}
+
+/* ============================================
+   ALERTAS DINÁMICAS
+   ============================================ */
+.alert {
+    padding: 18px 24px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+    border: 3px solid;
+    /* Alertas con Poppins */
+    font-family: 'Poppins', 'Open Sans', 'M PLUS Rounded 1c', sans-serif;
+    animation: slide-in-left 0.5s ease-out;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, var(--color-green-neon) 0%, var(--color-green-dark) 100%);
+    color: var(--color-white);
+    border-color: var(--color-green-light);
+    box-shadow: var(--shadow-green-neon);
+}
+
+.alert-info {
+    background: linear-gradient(135deg, var(--color-cyan) 0%, #0891B2 100%);
+    color: var(--color-white);
+    border-color: var(--color-green-neon);
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.text-center {
+    text-align: center;
+}
+
+.text-purple {
+    color: var(--color-purple);
+}
+
+.text-green-neon {
+    color: var(--color-green-neon);
+    text-shadow: 0 0 10px var(--color-green-neon);
+}
+
+.glow-green {
+    box-shadow: var(--shadow-green-neon);
+    animation: pulse-green 2s infinite;
+}
+
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .vertical-menu {
+        width: 100%;
+        height: auto;
+        position: relative;
+        animation: none;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+}
